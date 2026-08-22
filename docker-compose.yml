@@ -1,0 +1,51 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: partner-integration-bff-rabbitmq
+    ports:
+      - "5672:5672"   # AMQP
+      - "15672:15672" # Management UI — http://localhost:15672 (guest/guest)
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: partner-integration-bff-api
+    ports:
+      - "8080:8080"
+    environment:
+      # Development, not Production: this compose file is for local review of the exercise (it
+      # also turns on the Swagger UI at /swagger), not a production deployment topology.
+      ASPNETCORE_ENVIRONMENT: Development
+      # Broker connection: names/exchange/queue keep their appsettings.json defaults, only the
+      # host changes — inside the compose network, RabbitMQ is reachable by service name.
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: 5672
+      RabbitMq__UserName: guest
+      RabbitMq__Password: guest
+
+      # The dummy verification API lives in this same container; base address is itself.
+      PartnerVerification__BaseAddress: http://localhost:8080/
+
+      # Demo-only signing secret for the bundled walkthrough partner. Never ship a real partner
+      # secret this way — production values come from a secrets manager, injected as env vars
+      # with the same PartnerHmac__PartnerSecrets__<partnerId> shape.
+      PartnerHmac__PartnerSecrets__P-1001: compose-demo-shared-secret
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PartnerIntegrationBff.Domain\PartnerIntegrationBff.Domain.csproj" />
+  </ItemGroup>
+
+  <!--
+    Abstractions only. No ASP.NET Core, no RabbitMQ.Client, no HttpClient concrete types:
+    the use case must stay testable without a web host or a broker.
+  -->
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options" />
+  </ItemGroup>
+
+</Project>

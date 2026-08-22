@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>partner-integration-bff-api</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PartnerIntegrationBff.Infrastructure\PartnerIntegrationBff.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+  </ItemGroup>
+
+  <!-- Integration tests drive the pipeline through WebApplicationFactory<Program>. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="PartnerIntegrationBff.IntegrationTests" />
+    <InternalsVisibleTo Include="PartnerIntegrationBff.UnitTests" />
+  </ItemGroup>
+
+</Project>

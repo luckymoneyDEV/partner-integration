@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The Domain has zero package references and zero project references, by design.
+    If this file ever grows a dependency, the layering has been violated.
+  -->
+
+</Project>

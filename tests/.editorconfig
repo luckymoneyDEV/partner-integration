@@ -1,0 +1,22 @@
+# xUnit's naming convention (Method_Condition_Expectation) is standard practice and reads more
+# clearly for test intent than CA1707's PascalCase-without-underscores rule, which is written for
+# production API surfaces. Scoped to tests/ only — production code still enforces CA1707.
+[*.cs]
+dotnet_diagnostic.CA1707.severity = none
+
+# Test doubles and fixtures are exercised through xUnit's runner, not called directly, so
+# "unused parameter" / "could be static" style analyzers add noise without adding safety here.
+dotnet_diagnostic.CA1859.severity = none
+
+# NSubstitute assertions on ValueTask-returning members (Received().BasicPublishAsync(...))
+# are a statement-position call by design — the returned ValueTask carries no awaitable work,
+# only the recorded call, so there is nothing to await.
+dotnet_diagnostic.CA2012.severity = none
+
+# xUnit's own convention names a collection-definition marker class "<X>Collection" — CA1711
+# reads that suffix as implying System.Collections semantics, which does not apply here.
+dotnet_diagnostic.CA1711.severity = none
+
+# Test classes dispose their WebApplicationFactory/HttpClient fields through xUnit's own
+# IAsyncLifetime.DisposeAsync, which CA1001 does not recognise as a disposal mechanism.
+dotnet_diagnostic.CA1001.severity = none

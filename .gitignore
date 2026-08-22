@@ -1,0 +1,43 @@
+# Build output
+bin/
+obj/
+publish/
+artifacts/
+
+# Test output
+TestResults/
+coverage/
+*.trx
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# IDE — Visual Studio
+.vs/
+*.user
+*.suo
+
+# IDE — Rider / ReSharper
+.idea/
+*.sln.iml
+*.DotSettings.user
+
+# IDE — VS Code
+.vscode/
+
+# Node (not used by this .NET solution, kept in case tooling ever adds one)
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Secrets — never commit real values; these are local-only overrides
+appsettings.*.local.json
+.env
+*.pfx

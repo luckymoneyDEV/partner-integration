@@ -1,0 +1,29 @@
+# Never needed inside the image; the Dockerfile only ever COPYs from src/.
+tests/
+
+# Build/test output
+**/bin/
+**/obj/
+**/TestResults/
+**/coverage/
+**/*.trx
+
+# IDE
+**/.vs/
+**/.vscode/
+**/.idea/
+**/*.user
+**/*.suo
+
+**/node_modules/
+
+# OS
+**/.DS_Store
+**/Thumbs.db
+
+# VCS / docs / compose files — not needed at runtime
+.git/
+.gitignore
+*.md
+docker-compose*.yml
+Dockerfile

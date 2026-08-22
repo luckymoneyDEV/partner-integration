@@ -1,0 +1,36 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+[*.{json,yml,yaml,props,targets,csproj,sln}]
+indent_size = 2
+
+[*.cs]
+# Modern C# style, enforced at build time via EnforceCodeStyleInBuild.
+csharp_style_namespace_declarations = file_scoped:error
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_prefer_braces = when_multiline:suggestion
+dotnet_style_readonly_field = true:error
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:error
+csharp_style_prefer_primary_constructors = true:suggestion
+
+# Naming: private fields are _camelCase.
+dotnet_naming_rule.private_fields_underscore.severity = error
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_prefix
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore_prefix.required_prefix = _
+dotnet_naming_style.underscore_prefix.capitalization = camel_case
+
+# CA1848 (LoggerMessage source generators) is the right call for a hot-path service
+# but adds noise disproportionate to this exercise; logging here is not hot-path.
+dotnet_diagnostic.CA1848.severity = none
+# CA2007 ConfigureAwait(false) is not needed: ASP.NET Core has no synchronization context.
+dotnet_diagnostic.CA2007.severity = none
